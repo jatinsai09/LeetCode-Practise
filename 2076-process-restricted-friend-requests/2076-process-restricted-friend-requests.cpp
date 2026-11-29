@@ -55,9 +55,7 @@ public:
             bool can = true;
             for (auto &rt: restrictions)  {
                 int x = rt[0], y = rt[1];
-
                 int px = dsu.find(x), py = dsu.find(y);
-                
                 
                 if ((px == pv && py == pu) || (px == pu && py == pv)) {
                     can = false;
