@@ -58,12 +58,10 @@ public:
 
                 int px = dsu.find(x), py = dsu.find(y);
                 
-                if ((x != u && x != v) && (y != u && y != v)) {
-                    if ((px == pv && py == pu) || (px == pu && py == pv)) {
-                        can = false;
-                        break;
-                    }
-                    continue;
+                
+                if ((px == pv && py == pu) || (px == pu && py == pv)) {
+                    can = false;
+                    break;
                 }
 
                 if ((u == x && pv == py) || (u == y && pv == px)) {
