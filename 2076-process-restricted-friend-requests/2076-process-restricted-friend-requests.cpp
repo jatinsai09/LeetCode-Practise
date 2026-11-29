@@ -64,15 +64,15 @@ public:
                     break;
                 }
 
-                if ((u == x && pv == py) || (u == y && pv == px)) {
-                    can = false;
-                    break;
-                }
+                // if ((u == x && pv == py) || (u == y && pv == px)) {
+                //     can = false;
+                //     break;
+                // }
 
-                if ((v == x && pu == py) || (v == y && pu == px)) {
-                    can = false;
-                    break;
-                }
+                // if ((v == x && pu == py) || (v == y && pu == px)) {
+                //     can = false;
+                //     break;
+                // }
             }
 
             res.push_back(can);
