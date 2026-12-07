@@ -17,14 +17,14 @@ public:
             }
 
             for (int j = i + 1; j < n; j++) {
-                if (nums[j] != nums[i]) {
+                if (nums[j] > nums[i]) {
                     swap(nums[i], nums[j]);
                     return nums;
                 }
             }
 
             for (int j = i - 1; j >= 0; j--) {
-                if (nums[j] != nums[i + 1]) {
+                if (nums[j] < nums[i + 1]) {
                     swap(nums[j], nums[i + 1]);
                     return nums;
                 }
