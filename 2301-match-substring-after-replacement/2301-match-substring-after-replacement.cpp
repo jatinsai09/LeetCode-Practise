@@ -2,7 +2,7 @@ class Solution {
 public:
     bool matchReplacement(string& s, string& sub, vector<vector<char>>& mappings) {
         int n = s.size(), m = sub.size();
-        unordered_map<char, unordered_map<char, char>> mp;
+        unordered_map<char, unordered_map<char, int>> mp;
 
         for (auto &m: mappings) {
             mp[m[0]][m[1]] = 1;
