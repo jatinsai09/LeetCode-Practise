@@ -2,7 +2,7 @@ class Solution {
 public:
     bool matchReplacement(string& s, string& sub, vector<vector<char>>& mappings) {
         int n = s.size(), m = sub.size();
-        vector<vector<int>> mp(260, vector<int>(260));
+        vector<vector<int>> mp(130, vector<int>(130));
 
         for (auto &m: mappings) {
             mp[m[0]][m[1]] = 1;
