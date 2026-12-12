@@ -2,23 +2,19 @@ class Solution {
 #define ll long long
 public:
     long long maxProduct(vector<int>& a) {
-        ll n = a.size(), mod = 1e9 + 7;
-        sort(begin(a), end(a));
+        ll mx1 = 0, mx2 = 0;
 
+        for (auto &i: a) {
+            int el = abs(i);
 
-        ll r1 = 1e5, r2 = 1e5, r3 = 1e5;
-        r1 *= a[0];
-        r1 *= a[n - 1];
-        r1 = abs(r1);
+            if (el >= mx1) {
+                mx2 = mx1;
+                mx1 = el;
+            } else if (el > mx2) {
+                mx2 = el;
+            }
+        } 
 
-        r3 *= a[0];
-        r3 *= a[1];
-        r3 = abs(r3);
-        
-        r2 *= a[n - 1];
-        r2 *= a[n - 2];
-        r2 = abs(r2);
-
-        return max({r1, r2, r3});
+        return mx1 * mx2 * 1e5;
     }
 };
