@@ -4,11 +4,7 @@ public:
         int n = s.size();
 
         for (int i = 1; i < n; i += 2) {
-            int key = s[i - 1] - 'a', sft = (s[i] - '0');
-
-            int got = (key + sft) % 26;
-
-            s[i] = 'a' + got;
+            s[i] = (s[i - 1] + (s[i] - '0'));
         }
 
         return s;
