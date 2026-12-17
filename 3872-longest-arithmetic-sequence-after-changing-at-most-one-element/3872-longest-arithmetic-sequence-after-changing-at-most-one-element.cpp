@@ -42,13 +42,13 @@ public:
             if (i) {
                 res = max(res, lc[i - 1] + 1);
             }
-            if (i < n - 1) {
+            if (i + 1 < n) {
                 res = max(res, rc[i + 1] + 1);
             }
 
-            if (i && i < n - 1) {
+            if (i && i + 1 < n) {
                 int t = nums[i + 1] - nums[i - 1];
-                if (t % 2 != 0) {
+                if (t & 1) {
                     continue;
                 }
 
@@ -56,6 +56,7 @@ public:
 
                 int ll = (i - 1 == 0 || ld[i - 1] != t ? 1 : lc[i - 1]);
                 int rr = (i + 1 == n - 1 || rd[i + 1] != t ? 1 : rc[i + 1]);
+
                 res = max(res, ll + rr + 1);
             }
         }
