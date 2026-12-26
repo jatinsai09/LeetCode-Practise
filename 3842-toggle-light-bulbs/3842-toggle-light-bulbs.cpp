@@ -3,7 +3,7 @@ public:
     vector<int> toggleLightBulbs(vector<int>& bulbs) {
         vector<int> f(101), res;
 
-        for (auto &i: bulbs) {
+        for (const auto &i: bulbs) {
             f[i]++;
         }
 
