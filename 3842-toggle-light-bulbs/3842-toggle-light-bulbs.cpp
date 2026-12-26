@@ -1,7 +1,8 @@
 class Solution {
 public:
     vector<int> toggleLightBulbs(vector<int>& bulbs) {
-        vector<int> f(101), res;
+        int f[101] = {0};
+        vector<int> res;
 
         for (const auto &i: bulbs) {
             f[i]++;
