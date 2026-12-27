@@ -11,9 +11,9 @@ public:
             for (auto &[g, a, f]: prev) {
                 ll ng = gcd(g, i), na = a & i;
 
-                auto last = cur.back();
+                auto& last = cur.back();
                 if (ng == get<0>(last) && na == get<1>(last)) {
-                    get<2>(cur.back()) += f;
+                    get<2>(last) += f;
                 } else {
                     cur.push_back({ng, na, f});
                 }
