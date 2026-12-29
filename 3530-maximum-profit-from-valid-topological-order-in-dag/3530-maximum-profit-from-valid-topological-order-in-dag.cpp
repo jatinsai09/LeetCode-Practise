@@ -20,8 +20,9 @@ public:
             }
 
             ll pos = __builtin_popcount(cur) + 1;
-            for (ll u = 0; u < n; u++) {
-                if ((cur >> u) & 1 || (cur & dep[u]) != dep[u]) {
+            for (ll rem = (t - 1) ^ cur; rem > 0; rem &= rem - 1) {
+                ll u = __builtin_ctz(rem);
+                if ((cur & dep[u]) != dep[u]) {
                     continue;
                 }
 
