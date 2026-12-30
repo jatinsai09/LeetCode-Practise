@@ -7,7 +7,7 @@ public:
 
         unordered_map<string, int> mp;
         for (auto& s : arr) {
-            ++mp[s];
+            mp[s]++;
         }
 
         for (auto& s : arr) {
