@@ -1,8 +1,23 @@
 # Write your MySQL query statement below
-SELECT DISTINCT s.id, s.visit_date, s.people 
-FROM Stadium s
-JOIN Stadium s1 ON s.id = s1.id OR s.id = s1.id + 1 OR s.id = s1.id + 2
-JOIN Stadium s2 ON s1.id = s2.id - 1
-JOIN Stadium s3 ON s2.id = s3.id - 1
-WHERE s1.people >= 100 AND s2.people >= 100 AND s3.people >= 100
-ORDER BY s.visit_date;
+WITH moreThan100 AS (
+    SELECT id, visit_date, people FROM Stadium WHERE people >= 100
+),
+
+rnkCTE AS (
+    SELECT id, visit_date, people, 
+    ROW_NUMBER() OVER (ORDER BY id) AS rn
+    FROM moreThan100
+),
+
+grpCTE AS (
+    SELECT id, visit_date, people, rn, id - rn AS di FROM rnkCTE
+)
+
+SELECT id, visit_date, people 
+FROM grpCTE
+WHERE di in (
+    SELECT di
+    FROM grpCTE
+    GROUP BY di
+    HAVING COUNT(di) >= 3
+) ORDER BY visit_date;
